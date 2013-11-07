@@ -1,0 +1,32 @@
+From bca7ea48b5ab9e7ac1d16a5b1e729ab4814539b9 Mon Sep 17 00:00:00 2001
+From: Andy Grover <agrover@redhat.com>
+Date: Mon, 7 Oct 2013 15:32:27 -0700
+Subject: [PATCH] Turn off unsupported fabrics
+
+Signed-off-by: Andy Grover <agrover@redhat.com>
+---
+ rtslib/fabric.py |    6 +++---
+ 1 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/rtslib/fabric.py b/rtslib/fabric.py
+index e84e1b9..07acf24 100644
+--- a/rtslib/fabric.py
++++ b/rtslib/fabric.py
+@@ -441,11 +441,11 @@ fabric_modules = {
+     "srpt": SRPTFabricModule,
+     "iscsi": ISCSIFabricModule,
+     "loopback": LoopbackFabricModule,
+-    "qla2xxx": Qla2xxxFabricModule,
+-    "sbp": SBPFabricModule,
++#    "qla2xxx": Qla2xxxFabricModule,
++#    "sbp": SBPFabricModule,
+     "tcm_fc": FCoEFabricModule,
+ #    "usb_gadget": USBGadgetFabricModule, # very rare, don't show
+-    "vhost": VhostFabricModule,
++#    "vhost": VhostFabricModule,
+     }
+ 
+ #
+-- 
+1.7.1
+
