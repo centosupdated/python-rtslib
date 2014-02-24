@@ -8,13 +8,12 @@ Name:           python-rtslib
 License:        ASL 2.0
 Group:          System Environment/Libraries
 Summary:        API for Linux kernel LIO SCSI target
-Version:        2.1.fb41
-Release:        3%{?dist}
+Version:        2.1.fb46
+Release:        1%{?dist}
 URL:            https://fedorahosted.org/targetcli-fb/
 Source:         https://fedorahosted.org/released/targetcli-fb/%{oname}-%{version}.tar.gz
 Source1:        target.service
 Patch0:         0001-Turn-off-unsupported-fabrics.patch
-Patch1:         rtslib-fix-setup.patch
 BuildArch:      noarch
 BuildRequires:  python-devel epydoc python-setuptools systemd-units
 Requires:       python-kmod
@@ -52,7 +51,6 @@ API for generic Linux SCSI kernel target.
 %prep
 %setup -q -n %{oname}-%{version}
 %patch0 -p1
-%patch1 -p1
 
 %if 0%{?with_python3}
 rm -rf %{py3dir}
@@ -104,7 +102,7 @@ popd
 %{python_sitelib}/*
 %{_bindir}/targetctl
 %{_unitdir}/target.service
-%doc COPYING README.md
+%doc COPYING README.md doc/getting_started.md
 %{_mandir}/man8/targetctl.8.gz
 %{_mandir}/man5/saveconfig.json.5.gz
 
@@ -118,6 +116,18 @@ popd
 %doc doc/html
 
 %changelog
+* Mon Feb 24 2014 Andy Grover <agrover@redhat.com> - 2.1.fb46-1
+- Update to latest Fedora version, fixes rhbz #1064753
+
+* Wed Jan 15 2014 Andy Grover <agrover@redhat.com> - 2.1.fb45-1
+- Update to latest Fedora version, to fix rhbz #1048803
+
+* Fri Dec 27 2013 Daniel Mach <dmach@redhat.com> - 2.1.fb44-2
+- Mass rebuild 2013-12-27
+
+* Wed Dec 18 2013 Andy Grover <agrover@redhat.com> - 2.1.fb44-1
+- Update to latest Fedora version
+
 * Wed Nov 6 2013 Andy Grover <agrover@redhat.com> - 2.1.fb41-3
 - Don't overwrite py2 scripts with py3 scripts
 
