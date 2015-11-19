@@ -1,15 +1,15 @@
-From bca7ea48b5ab9e7ac1d16a5b1e729ab4814539b9 Mon Sep 17 00:00:00 2001
+From fedcdad7023f799461bc86f912741b0b7e844204 Mon Sep 17 00:00:00 2001
 From: Andy Grover <agrover@redhat.com>
 Date: Mon, 7 Oct 2013 15:32:27 -0700
 Subject: [PATCH] Turn off unsupported fabrics
 
 Signed-off-by: Andy Grover <agrover@redhat.com>
 ---
- rtslib/fabric.py |    6 +++---
- 1 files changed, 3 insertions(+), 3 deletions(-)
+ rtslib/fabric.py | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/rtslib/fabric.py b/rtslib/fabric.py
-index e84e1b9..07acf24 100644
+index eae6325..1ef0b67 100644
 --- a/rtslib/fabric.py
 +++ b/rtslib/fabric.py
 @@ -441,11 +441,11 @@ fabric_modules = {
@@ -27,6 +27,3 @@ index e84e1b9..07acf24 100644
      }
  
  #
--- 
-1.7.1
-

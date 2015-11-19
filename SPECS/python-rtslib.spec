@@ -8,15 +8,16 @@ Name:           python-rtslib
 License:        ASL 2.0
 Group:          System Environment/Libraries
 Summary:        API for Linux kernel LIO SCSI target
-Version:        2.1.fb50
-Release:        1%{?dist}
+Version:        2.1.fb57
+Release:        3%{?dist}
 URL:            https://fedorahosted.org/targetcli-fb/
 Source:         https://fedorahosted.org/released/targetcli-fb/%{oname}-%{version}.tar.gz
 Source1:        target.service
 Patch0:         0001-Turn-off-unsupported-fabrics.patch
+Patch1:         0002-Fix-comparisons-to-None.patch
 BuildArch:      noarch
 BuildRequires:  python-devel epydoc python-setuptools systemd-units
-Requires:       python-kmod
+Requires:       python-kmod python-six
 Requires(post): systemd
 Requires(preun): systemd
 Requires(postun): systemd
@@ -51,6 +52,7 @@ API for generic Linux SCSI kernel target.
 %prep
 %setup -q -n %{oname}-%{version}
 %patch0 -p1
+%patch1 -p1
 
 %if 0%{?with_python3}
 rm -rf %{py3dir}
@@ -76,6 +78,9 @@ popd
 mkdir -p %{buildroot}%{_mandir}/man8/
 mkdir -p %{buildroot}%{_mandir}/man5/
 mkdir -p %{buildroot}%{_unitdir}
+mkdir -p %{buildroot}%{_sysconfdir}/target/backup
+mkdir -p %{buildroot}%{_localstatedir}/target/pr
+mkdir -p %{buildroot}%{_localstatedir}/target/alua
 install -m 644 %{SOURCE1} %{buildroot}%{_unitdir}/target.service
 install -m 644 doc/targetctl.8.gz %{buildroot}%{_mandir}/man8/
 install -m 644 doc/saveconfig.json.5.gz %{buildroot}%{_mandir}/man5/
@@ -105,6 +110,11 @@ popd
 %doc COPYING README.md doc/getting_started.md
 %{_mandir}/man8/targetctl.8.gz
 %{_mandir}/man5/saveconfig.json.5.gz
+%dir %{_sysconfdir}/target
+%dir %{_sysconfdir}/target/backup
+%dir %{_localstatedir}/target
+%dir %{_localstatedir}/target/pr
+%dir %{_localstatedir}/target/alua
 
 %if 0%{?with_python3}
 %files -n python3-rtslib
@@ -116,6 +126,15 @@ popd
 %doc doc/html
 
 %changelog
+* Wed Oct 28 2015 Andy Grover <agrover@redhat.com> - 2.1.fb57-3
+- Add 0002-Fix-comparisons-to-None.patch for #1276044
+
+* Mon Aug 24 2015 Andy Grover <agrover@redhat.com> - 2.1.fb57-2
+- Include missing paths to resolve #1254670
+
+* Tue Jul 14 2015 Andy Grover <agrover@redhat.com> - 2.1.fb57-1
+- Update to latest Fedora version
+
 * Thu Oct 9 2014 Andy Grover <agrover@redhat.com> - 2.1.fb50-1
 - Update to latest Fedora version
 
