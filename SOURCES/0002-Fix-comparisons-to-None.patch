@@ -1,4 +1,4 @@
-From 12bc042fd8afb084a8abbdf835df7be040580bfd Mon Sep 17 00:00:00 2001
+From 32d8b8ef61a3786ff409bdba7f74ab53987f04c1 Mon Sep 17 00:00:00 2001
 From: Andy Grover <agrover@redhat.com>
 Date: Wed, 28 Oct 2015 09:28:29 -0700
 Subject: [PATCH] Fix comparisons to None

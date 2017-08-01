@@ -8,17 +8,17 @@ Name:           python-rtslib
 License:        ASL 2.0
 Group:          System Environment/Libraries
 Summary:        API for Linux kernel LIO SCSI target
-Version:        2.1.fb57
-Release:        5%{?dist}
+Version:        2.1.fb63
+Release:        2%{?dist}
 URL:            https://fedorahosted.org/targetcli-fb/
 Source:         https://fedorahosted.org/released/targetcli-fb/%{oname}-%{version}.tar.gz
 Source1:        target.service
 Patch0:         0001-Turn-off-unsupported-fabrics.patch
 Patch1:         0002-Fix-comparisons-to-None.patch
-Patch2:         0003-Fix-regex-in-get_size_for_disk_name.patch
+Patch2:         0003-Fix-exception-in-convert_scsi_hctl_to_path.patch
 BuildArch:      noarch
-BuildRequires:  python-devel epydoc python-setuptools systemd-units
-Requires:       python-kmod python-six
+BuildRequires:  python-devel epydoc python-setuptools systemd-units python-six python-pyudev
+Requires:       python-kmod python-six python-pyudev
 Requires(post): systemd
 Requires(preun): systemd
 Requires(postun): systemd
@@ -128,6 +128,12 @@ popd
 %doc doc/html
 
 %changelog
+* Wed May 17 2017 Andy Grover <agrover@redhat.com> - 2.1.fb63-2
+- Add patch 0003 to fix #1440172
+
+* Thu Mar 2 2017 Andy Grover <agrover@redhat.com> - 2.1.fb63-1
+- Rebuild to fix now-fixed issue with redhat-rpm-config in build system
+
 * Fri Jul 29 2016 Andy Grover <agrover@redhat.com> - 2.1.fb57-5
 - Rebuild to fix now-fixed issue with redhat-rpm-config in build system
 
