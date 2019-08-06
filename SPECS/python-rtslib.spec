@@ -8,27 +8,15 @@ Name:           python-rtslib
 License:        ASL 2.0
 Group:          System Environment/Libraries
 Summary:        API for Linux kernel LIO SCSI target
-Version:        2.1.fb63
-Release:        13%{?dist}
+Version:        2.1.fb69
+Release:        3%{?dist}
 URL:            https://fedorahosted.org/targetcli-fb/
 Source:         https://fedorahosted.org/released/targetcli-fb/%{oname}-%{version}.tar.gz
 Source1:        target.service
 Patch0:         0001-Turn-off-unsupported-fabrics.patch
 Patch1:         0002-Fix-comparisons-to-None.patch
-Patch2:         0003-Fix-exception-in-convert_scsi_hctl_to_path.patch
-Patch3:         0004-Support-Reconfiguration-of-device-path.patch
-Patch4:         0005-Remove-hba-only-directories-in-clear_existing.patch
-Patch5:         0006-create-remove-stale-hba-only-dir.patch
-Patch6:         0007-alua-enable-alua-for-pscsi-tcmu-if-kernel-reports-su.patch
-Patch7:         0008-save_to_file-support-saveconfig-at-storage-object-le.patch
-Patch8:         0009-restoreconfig-fix-alua-tpg-config-setup.patch
-Patch9:         0010-Support-tcmu-hw-max-sectors.patch
-Patch10:        0011-saveconfig-dump-control-string-containing-control-va.patch
-Patch11:        0012-tcmu-add-control-constructor-arg.patch
-Patch12:        0013-saveconfig-fix-failure-in-absence-of-save-file.patch
-Patch13:        0014-saveconfig-handle-no-attr-exception-in-_parse_info.patch
-Patch14:        0015-saveconfig-fix-missing-import.patch
-Patch15:        0016-saveconfig-way-for-block-level-save-with-delete-comm.patch
+Patch2:         0003-report-the-correct-size-for-partitions.patch
+Patch3:         0004-save_to_file-function-breaks-symbolic-link-when-savi.patch
 BuildArch:      noarch
 BuildRequires:  python-devel epydoc python-setuptools systemd-units python-six python-pyudev
 Requires:       python-kmod python-six python-pyudev
@@ -69,18 +57,6 @@ API for generic Linux SCSI kernel target.
 %patch1 -p1
 %patch2 -p1
 %patch3 -p1
-%patch4 -p1
-%patch5 -p1
-%patch6 -p1
-%patch7 -p1
-%patch8 -p1
-%patch9 -p1
-%patch10 -p1
-%patch11 -p1
-%patch12 -p1
-%patch13 -p1
-%patch14 -p1
-%patch15 -p1
 
 %if 0%{?with_python3}
 rm -rf %{py3dir}
@@ -154,6 +130,15 @@ popd
 %doc doc/html
 
 %changelog
+* Tue May 14 2019 Maurizio Lombardi <mlombard@redhat.com> - 2.1.fb69-3
+- save_to_file() function breaks symbolic link when saving configuration
+
+* Thu Feb 14 2019 Maurizio Lombardi <mlombard@redhat.com> - 2.1.fb69-2
+- report the correct size for partitions
+
+* Tue Jan 29 2019 Maurizio Lombardi <mlombard@redhat.com> - 2.1.fb69-1
+- Rebase rtslib to upstream version 2.1.fb69
+
 * Wed Aug 08 2018 Maurizio Lombardi <mlombard@redhat.com> - 2.1.fb63-13
 - respin a new release to avoid problems with TPS tests
 
