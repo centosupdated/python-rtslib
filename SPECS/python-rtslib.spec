@@ -21,12 +21,13 @@ Name:             python-rtslib
 License:          ASL 2.0
 Group:            System Environment/Libraries
 Summary:          API for Linux kernel LIO SCSI target
-Version:          2.1.fb69
-Release:          3%{?dist}
+Version:          2.1.71
+Release:          4%{?dist}
 URL:              https://fedorahosted.org/targetcli-fb/
 Source:           https://fedorahosted.org/released/targetcli-fb/%{oname}-%{version}.tar.gz
 Source1:          target.service
 Patch0:           0001-Turn-off-unsupported-fabrics.patch
+Patch1:           0002-default_dbroot.patch
 BuildArch:        noarch
 BuildRequires:    systemd-units
 Requires(post):   systemd
@@ -100,6 +101,7 @@ on system restart.
 %prep
 %setup -q -n %{oname}-%{version}
 %patch0 -p1
+%patch1 -p1
 
 %if %{with python3}
 rm -rf %{py3dir}
@@ -189,6 +191,18 @@ install -m 644 doc/saveconfig.json.5.gz %{buildroot}%{_mandir}/man5/
 %endif # with python2
 
 %changelog
+* Thu Dec 12 2019 Maurizio Lombardi <mlombard@redhat.com> - 2.1.71-4
+- LIO should use /var/target for its runtime files
+
+* Thu Nov 28 2019 Maurizio Lombardi <mlombard@redhat.com> - 2.1.71-2
+- Remove support to qla2xxx
+
+* Tue Nov 19 2019 Maurizio Lombardi <mlombard@redhat.com> - 2.1.71-1
+- Update to new upstream version
+
+* Wed May 15 2019 Maurizio Lombardi <mlombard@redhat.com> - 2.1.fb69-4
+- report the correct size for partitions
+
 * Thu Jan 17 2019 Maurizio Lombardi <mlombard@redhat.com> - 2.1.fb69-3
 - Disable the FCoE fabric module
 
