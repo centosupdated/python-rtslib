@@ -5,7 +5,8 @@ index b529f14..8264c37 100644
 @@ -465,12 +465,12 @@ fabric_modules = {
      "iscsi": ISCSIFabricModule,
      "loopback": LoopbackFabricModule,
-     "qla2xxx": Qla2xxxFabricModule,
+-    "qla2xxx": Qla2xxxFabricModule,
++#    "qla2xxx": Qla2xxxFabricModule,
 -    "sbp": SBPFabricModule,
 +#    "sbp": SBPFabricModule,
 -    "tcm_fc": FCoEFabricModule,
