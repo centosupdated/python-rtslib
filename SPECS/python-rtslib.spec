@@ -8,15 +8,13 @@ Name:           python-rtslib
 License:        ASL 2.0
 Group:          System Environment/Libraries
 Summary:        API for Linux kernel LIO SCSI target
-Version:        2.1.fb69
-Release:        3%{?dist}
-URL:            https://fedorahosted.org/targetcli-fb/
-Source:         https://fedorahosted.org/released/targetcli-fb/%{oname}-%{version}.tar.gz
+Version:        2.1.72
+Release:        1%{?dist}
+URL:            https://github.com/open-iscsi/%{oname}
+Source:         %{url}/archive/v%{version}/%{oname}-%{version}.tar.gz
 Source1:        target.service
 Patch0:         0001-Turn-off-unsupported-fabrics.patch
 Patch1:         0002-Fix-comparisons-to-None.patch
-Patch2:         0003-report-the-correct-size-for-partitions.patch
-Patch3:         0004-save_to_file-function-breaks-symbolic-link-when-savi.patch
 BuildArch:      noarch
 BuildRequires:  python-devel epydoc python-setuptools systemd-units python-six python-pyudev
 Requires:       python-kmod python-six python-pyudev
@@ -55,8 +53,6 @@ API for generic Linux SCSI kernel target.
 %setup -q -n %{oname}-%{version}
 %patch0 -p1
 %patch1 -p1
-%patch2 -p1
-%patch3 -p1
 
 %if 0%{?with_python3}
 rm -rf %{py3dir}
@@ -130,6 +126,9 @@ popd
 %doc doc/html
 
 %changelog
+* Fri Apr 03 2020 Maurizio Lombardi <mlombard@redhat.com> - 2.1.72-1
+- Update to the latest upstream version
+
 * Tue May 14 2019 Maurizio Lombardi <mlombard@redhat.com> - 2.1.fb69-3
 - save_to_file() function breaks symbolic link when saving configuration
 
