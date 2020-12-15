@@ -8,7 +8,7 @@ Name:           python-rtslib
 License:        ASL 2.0
 Group:          System Environment/Libraries
 Summary:        API for Linux kernel LIO SCSI target
-Version:        2.1.72
+Version:        2.1.74
 Release:        1%{?dist}
 URL:            https://github.com/open-iscsi/%{oname}
 Source:         %{url}/archive/v%{version}/%{oname}-%{version}.tar.gz
@@ -126,6 +126,9 @@ popd
 %doc doc/html
 
 %changelog
+* Fri Oct 09 2020 Maurizio Lombardi <mlombard@redhat.com> - 2.1.74-1
+- Rebase to the latest upstream version
+
 * Fri Apr 03 2020 Maurizio Lombardi <mlombard@redhat.com> - 2.1.72-1
 - Update to the latest upstream version
 
