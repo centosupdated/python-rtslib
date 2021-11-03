@@ -1,0 +1,24 @@
+diff --git a/rtslib/fabric.py b/rtslib/fabric.py
+index 02e156c..ff7387f 100644
+--- a/rtslib/fabric.py
++++ b/rtslib/fabric.py
+@@ -464,13 +464,13 @@ fabric_modules = {
+     "srpt": SRPTFabricModule,
+     "iscsi": ISCSIFabricModule,
+     "loopback": LoopbackFabricModule,
+-    "qla2xxx": Qla2xxxFabricModule,
+-    "sbp": SBPFabricModule,
+-    "tcm_fc": FCoEFabricModule,
++#    "qla2xxx": Qla2xxxFabricModule,
++#    "sbp": SBPFabricModule,
++#    "tcm_fc": FCoEFabricModule,
+ #    "usb_gadget": USBGadgetFabricModule, # very rare, don't show
+-    "vhost": VhostFabricModule,
+-    "xen-pvscsi": XenPvScsiFabricModule,
+-    "ibmvscsis": IbmvscsisFabricModule,
++#    "vhost": VhostFabricModule,
++#    "xen-pvscsi": XenPvScsiFabricModule,
++#    "ibmvscsis": IbmvscsisFabricModule,
+     }
+ 
+ #
