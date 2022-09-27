@@ -6,8 +6,8 @@
 Name:             python-rtslib
 License:          ASL 2.0
 Summary:          API for Linux kernel LIO SCSI target
-Version:          2.1.74
-Release:          7%{?dist}
+Version:          2.1.75
+Release:          1%{?dist}
 URL:              https://github.com/open-iscsi/%{oname}
 Source:           %{url}/archive/v%{version}/%{oname}-%{version}.tar.gz
 Patch0:           0001-Turn-off-unsupported-fabrics.patch
@@ -128,6 +128,9 @@ install -m 644 doc/saveconfig.json.5 %{buildroot}%{_mandir}/man5/
 %endif
 
 %changelog
+* Thu May 19 2022 Maurizio Lombardi <mlombard@redhat.com> - 2.1.75-1
+- Update to version 2.1.75
+
 * Tue Aug 10 2021 Mohan Boddu <mboddu@redhat.com> - 2.1.74-7
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688
